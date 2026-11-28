@@ -1,0 +1,22 @@
+---
+layout: base.njk
+---
+<article class="noticia">
+  <header class="titular-bloque tono-{{ tono or 'amarillo' }}">
+    <div class="ancho">
+      <p class="sello"><span>{{ sello or "Exclusiva" }}</span></p>
+      <h1>{{ titular | safe }}</h1>
+      <p class="entradilla">{{ entradilla | safe }}</p>
+      {% if revisado %}<p class="firma">Redacción de pigualnp.es <span aria-hidden="true">·</span> Revisado el <time datetime="{{ revisado | iso }}">{{ revisado | fecha }}</time></p>{% endif %}
+    </div>
+  </header>
+  <div class="cuerpo ancho">
+    {{ content | safe }}
+  </div>
+  {% if siguiente %}
+  <a class="siguiente" href="{{ siguiente.url }}">
+    <span class="siguiente-etiqueta">Sigue leyendo</span>
+    <span class="siguiente-titulo">{{ siguiente.texto | safe }}</span>
+  </a>
+  {% endif %}
+</article>

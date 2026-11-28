@@ -1,0 +1,60 @@
+/* ---------- Mesa presidencial ---------- */
+.cuerpo .presidencia{max-width:60rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(.8rem,2.5vw,2rem);align-items:start;background:var(--negro);padding:clamp(1rem,3vw,2rem);margin-block:2rem}
+.presidencia-lado{position:sticky;top:1rem;width:clamp(4.5rem,13vw,9rem)}
+.retrato{background:var(--blanco);border:4px solid var(--amarillo)}
+.retrato svg{width:100%}
+.cartel{background:var(--amarillo);color:var(--negro);font-family:var(--titular);text-transform:uppercase;text-align:center;font-size:clamp(.85rem,1.8vw,1.2rem);line-height:1;padding:.5em .2em .42em;margin-top:.4rem}
+.presidencia-charla{display:flex;flex-direction:column;gap:.75rem;padding-top:.3rem}
+.voz{padding:.7rem .95rem;font-size:1rem;line-height:1.35;font-weight:500;max-width:24rem;position:relative}
+.voz-a{align-self:flex-start;background:var(--amarillo);color:var(--negro)}
+.voz-b{align-self:flex-end;background:var(--blanco);color:var(--negro)}
+.voz::after{content:"";position:absolute;top:.8rem;border:.5rem solid transparent}
+.voz-a::after{left:-.95rem;border-right-color:var(--amarillo)}
+.voz-b::after{right:-.95rem;border-left-color:var(--blanco)}
+@media (max-width:38rem){
+  .cuerpo .presidencia{grid-template-columns:1fr 1fr}
+  .presidencia-lado{position:static;width:100%;max-width:7rem}
+  .presidencia-lado:last-child{justify-self:end;grid-row:1;grid-column:2}
+  .presidencia-charla{grid-column:1/-1}
+  .voz::after{display:none}
+}
+
+/* ---------- Hemiciclo ---------- */
+.cuerpo .hemiciclo{max-width:none;margin-top:1.4rem}
+.cuerpo .escanos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:0;border-left:4px solid var(--negro);border-top:4px solid var(--negro)}
+.cuerpo .escanos li{margin:0;border-right:4px solid var(--negro);border-bottom:4px solid var(--negro);background:var(--papel);display:flex;flex-direction:column}
+.escano{appearance:none;border:0;background:none;width:100%;padding:1rem .7rem .8rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;transition:background .15s}
+.escano-icono{display:block;width:min(100%,6.2rem);transition:transform .3s var(--salida)}
+.escano-icono svg{width:100%}
+.escano-nombre{font-family:var(--titular);text-transform:uppercase;font-size:1.2rem;line-height:1;margin-top:.7rem}
+.escano-cargo{font-size:.74rem;font-weight:700;line-height:1.2;color:var(--gris);margin-top:.3rem;text-transform:uppercase;letter-spacing:.03em}
+.escano:hover{background:var(--amarillo)}
+.escano:hover .escano-icono{transform:translateY(-4px) rotate(-3deg)}
+.escano[aria-pressed="true"]{background:var(--azul);color:var(--blanco)}
+.escano[aria-pressed="true"] .escano-cargo{color:var(--blanco)}
+.escano-frase{font-size:.92rem;line-height:1.35;padding:0 .8rem 1rem;font-style:italic;text-align:center}
+.con-js{display:none}
+.js-congreso .con-js{display:block}
+.js-congreso .escano-frase{display:none}
+
+.atril{position:sticky;top:0;z-index:3;background:var(--amarillo);border:4px solid var(--negro);border-bottom:0;display:grid;grid-template-columns:auto 1fr;gap:clamp(.8rem,2.5vw,1.6rem);align-items:center;padding:clamp(.8rem,2.2vw,1.4rem)}
+.atril[hidden]{display:none}
+.atril-retrato{width:clamp(4rem,11vw,7.5rem);background:var(--blanco);border:4px solid var(--negro)}
+.atril-retrato svg{width:100%}
+.atril-nombre{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.atril-frase{font-family:var(--titular);text-transform:uppercase;font-size:clamp(1.2rem,3.3vw,2.3rem);line-height:1.03;margin-top:.3rem;text-wrap:balance}
+
+@media (prefers-reduced-motion:no-preference){
+  .atril.cambia .atril-frase{animation:habla .45s var(--salida)}
+  .atril.cambia .atril-retrato{animation:asoma .45s var(--salida)}
+  @keyframes habla{from{opacity:0;transform:translateY(.4em)}}
+  @keyframes asoma{from{transform:rotate(-8deg) scale(.85)}}
+  .escano[data-id="aspiradora"] .disco{transform-origin:60px 60px;animation:choca 3.2s ease-in-out infinite}
+  @keyframes choca{0%,100%{transform:translateX(-6px)}45%{transform:translateX(7px) rotate(25deg)}55%{transform:translateX(7px) rotate(-10deg)}}
+  .escano[data-id="gps"] .ruta{animation:ruta 1.2s linear infinite}
+  @keyframes ruta{to{stroke-dashoffset:-22}}
+  .escano[data-id="alexa"] .aro{animation:aro 2.4s ease-in-out infinite}
+  @keyframes aro{50%{stroke:#fff}}
+  .retrato .pupila,.escano[data-id="clip"] .pupila{animation:mira 5s steps(1) infinite}
+  @keyframes mira{0%,60%{transform:none}65%,80%{transform:translate(-4px,1px)}85%,95%{transform:translate(3px,-2px)}}
+}

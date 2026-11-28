@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ titulo }}{% if page.url != "/" %} | {{ site.nombre }}{% endif %}</title>
+<meta name="description" content="{{ descripcion or site.descripcion }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if site.googleSiteVerification %}<meta name="google-site-verification" content="{{ site.googleSiteVerification }}">{% endif %}
+<meta property="og:title" content="{{ titulo }}">
+<meta property="og:description" content="{{ descripcion or site.descripcion }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{% if layout == 'articulo.njk' %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="{{ site.nombre }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFE600">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fuentes/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fuentes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/estilo.css">
+{% for hoja in estilos %}<link rel="stylesheet" href="/assets/css/{{ hoja }}.css">
+{% endfor %}
+<script type="application/ld+json">
+{% if page.url == "/" %}{"@context":"https://schema.org","@type":"WebSite","name":{{ site.nombre | json | safe }},"alternateName":"pigualnp.es","url":"{{ site.url }}/","inLanguage":"es","description":{{ site.descripcion | json | safe }},"publisher":{"@type":"Organization","name":{{ site.titular | json | safe }}}}
+{% else %}{"@context":"https://schema.org","@graph":[{"@type":"{% if layout == 'articulo.njk' %}Article{% else %}WebPage{% endif %}","headline":{{ titulo | json | safe }},"description":{{ (descripcion or site.descripcion) | json | safe }},"inLanguage":"es","mainEntityOfPage":"{{ site.url }}{{ page.url }}"{% if revisado %},"dateModified":"{{ revisado | iso }}","datePublished":"{{ (publicado or revisado) | iso }}"{% endif %},"author":{"@type":"Organization","name":"{{ site.dominio }}","url":"{{ site.url }}/"},"publisher":{"@type":"Organization","name":{{ site.titular | json | safe }}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portada","item":"{{ site.url }}/"},{"@type":"ListItem","position":2,"name":{{ (miga or titulo) | json | safe }},"item":"{{ site.url }}{{ page.url }}"}]}{% if faq %},{"@type":"FAQPage","mainEntity":[{% for p in faq %}{"@type":"Question","name":{{ p.p | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ p.r | sinEtiquetas | json | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}{% endif %}]}
+{% endif %}
+</script>
+</head>
+<body class="{{ claseCuerpo }}">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="ultima" aria-hidden="true">
+  <div class="ultima-cinta">
+    {% for vuelta in [1, 2] %}<span class="ultima-tramo">{% for t in site.ultimaHora %}<b>Última hora</b> {{ t }} <i>●</i> {% endfor %}</span>{% endfor %}
+  </div>
+</div>
+
+<header class="cabecera">
+  <div class="mancheta">
+    <a class="logo" href="/" aria-label="P igual NP, portada">P<span class="logo-igual">=</span>NP<span class="logo-duda">?</span></a>
+    <p class="mancheta-datos"><span>{{ site.lema }}</span><span>Año {{ aniosSinResolver }} sin resolver</span><span>Precio: 1.000.000 $</span></p>
+  </div>
+  <nav class="secciones" aria-label="Secciones">
+    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Portada</a>
+    {% for s in site.secciones %}<a href="{{ s.url }}"{% if page.url == s.url %} aria-current="page"{% endif %}>{{ s.texto }}</a>
+    {% endfor %}
+  </nav>
+</header>
+
+<main id="contenido">
+{{ content | safe }}
+</main>
+
+<footer class="pie">
+  <section class="anuncios" aria-label="Anuncios por palabras">
+    <h2>Anuncios por palabras</h2>
+    <div class="anuncios-lista">
+      {% if site.enVenta %}<p class="anuncio destacado"><b>Se vende dominio.</b> pigualnp.es, poco uso, problema incluido. Por bastante menos de un millón. Razón: {% correo "escribir aquí" %}.</p>{% endif %}
+      <p class="anuncio"><b>Clip con experiencia</b> en cartas y currículums se ofrece para demostrar teoremas. Disponibilidad total desde 2007.</p>
+      <p class="anuncio"><b>Se busca</b> algoritmo rápido para problemas difíciles. Recompensa: un millón de dólares. Abstenerse curiosos.</p>
+      <p class="anuncio"><b>Cambio</b> sudoku a medio hacer por uno ya resuelto. Comprobarlo corre de mi cuenta.</p>
+    </div>
+  </section>
+  <div class="pie-legal">
+    <p>pigualnp.es es una web divulgativa e independiente. Los titulares exagerados son broma; lo que va en la «Fe de erratas» de cada página es lo que se sabe de verdad, con sus fuentes.</p>
+    <p>Parodia: ninguna marca, asistente ni inteligencia artificial ha participado en esta web, ni falta que hace. Las marcas citadas pertenecen a sus titulares.</p>
+    <p><a href="/aviso-legal/">Aviso legal y cookies</a>{% if site.gaId %} <span aria-hidden="true">·</span> <a href="#" data-cookies>Configurar cookies</a>{% endif %} <span aria-hidden="true">·</span> <a href="/datos-rapidos/">Datos rápidos, sin chistes</a></p>
+    <p>© {{ anio }} {{ site.titular }}</p>
+  </div>
+</footer>
+
+{% if site.gaId %}
+<div class="aviso-cookies" id="aviso-cookies" role="dialog" aria-label="Aviso de cookies" hidden data-ga="{{ site.gaId }}">
+  <p>Usamos Google Analytics para contar cuántas personas leen esto. Solo se activa si aceptas. <a href="/aviso-legal/#cookies">Más información</a></p>
+  <div class="aviso-botones"><button class="boton" id="cookies-si" type="button">Aceptar</button><button class="boton boton-claro" id="cookies-no" type="button">Rechazar</button></div>
+</div>
+{% endif %}
+<script src="/assets/js/sitio.js" defer></script>
+{% for guion in guiones %}<script src="/assets/js/{{ guion }}.js" defer></script>
+{% endfor %}
+</body>
+</html>

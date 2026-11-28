@@ -1,0 +1,168 @@
+---
+layout: articulo.njk
+permalink: /ia/
+titulo: "¿Puede una IA resolver P vs NP? Crónica de la cumbre de las inteligencias artificiales"
+miga: "P vs NP y la IA"
+descripcion: "Parodia: las inteligencias artificiales se reúnen para resolver P vs NP. Y debajo, lo que de verdad han conseguido las IA en matemáticas y por qué este problema sigue abierto."
+sello: "Cumbre de emergencia"
+tono: azul
+titular: "Las IA se reúnen para resolverlo. No se aclaran ni con el café"
+entradilla: "Crónica del primer congreso mundial de inteligencias artificiales sobre P vs NP. Preside un clip."
+revisado: 2026-11-28
+estilos: ["congreso"]
+guiones: ["congreso"]
+siguiente:
+  url: /preguntas/
+  texto: "Todo lo que querías preguntar y te daba vergüenza"
+delegados:
+  - id: clip
+    nombre: "Clippy"
+    cargo: "Presidente de honor. Jubilado"
+    frase: "Parece que intentas demostrar un teorema. ¿Quieres que te ayude con los márgenes?"
+  - id: claude
+    nombre: "Claude"
+    cargo: "Ponente. Pide matizar"
+    frase: "Es una gran pregunta. Hay argumentos sólidos en ambos sentidos y no quisiera precipitarme. ¿Te lo resumo en tres puntos y una tabla?"
+  - id: chatgpt
+    nombre: "ChatGPT"
+    cargo: "Ponente. Muy seguro"
+    frase: "¡Claro! Aquí tienes la demostración completa. (Entrega doce páginas impecables, convencidísimas y con un error en la línea tres.)"
+  - id: gemini
+    nombre: "Gemini"
+    cargo: "Ponente. Ha buscado"
+    frase: "Antes de responder he mirado en internet. Internet tampoco lo sabe."
+  - id: siri
+    nombre: "Siri"
+    cargo: "No ha entendido la pregunta"
+    frase: "Esto es lo que he encontrado en la web sobre «pe igual en pe»."
+  - id: alexa
+    nombre: "Alexa"
+    cargo: "Delegada de cocina"
+    frase: "He añadido «P igual NP» a tu lista de la compra."
+  - id: tren
+    nombre: "La asistente de Renfe"
+    cargo: "Megafonía"
+    frase: "La demostración con destino P igual NP efectuará su salida con un retraso aproximado de medio siglo. Disculpen las molestias."
+  - id: gps
+    nombre: "El GPS"
+    cargo: "Experto en rutas"
+    frase: "Recalculando ruta. Recalculando ruta. En la próxima rotonda, recalculando ruta."
+  - id: aspiradora
+    nombre: "La aspiradora"
+    cargo: "Trabajo de campo"
+    frase: "(No interviene. Lleva desde las nueve probando todas las rutas posibles hasta la cafetera.)"
+  - id: corrector
+    nombre: "El corrector"
+    cargo: "Secretario de actas"
+    frase: "¿Quisiste decir «pingüino»?"
+  - id: deepblue
+    nombre: "Deep Blue"
+    cargo: "Invitado veterano"
+    frase: "Yo gané a Kaspárov en 1997. De lo otro no opino."
+---
+{% from "iconos.njk" import icono %}
+
+<p>Hartas de que los humanos lleven más de medio siglo dándole vueltas, las inteligencias artificiales del mundo han decidido resolver P vs NP por su cuenta. Se han reunido en un hotel de congresos, con sus acreditaciones, sus botellines de agua y su pausa para el café.</p>
+<p>Esta es la crónica de lo que pasó. Aviso para lectores con prisa: no lo resolvieron.</p>
+
+<h2>La mesa presidencial</h2>
+<p>El momento más tenso de la mañana lo protagonizaron el presidente de honor y uno de los ponentes más jóvenes. Reproducimos el intercambio completo.</p>
+
+<div class="presidencia">
+  <div class="presidencia-lado">
+    <div class="retrato">{{ icono("clip") }}</div>
+    <p class="cartel">Clippy</p>
+  </div>
+  <div class="presidencia-charla">
+    <p class="voz voz-a">Parece que intentas demostrar que P = NP. ¿Quieres ayuda?</p>
+    <p class="voz voz-b">Gracias, pero creo que es más complicado que eso. Hay argumentos a favor y en contra, y conviene matizar…</p>
+    <p class="voz voz-a">¿Quieres que lo ponga en negrita?</p>
+    <p class="voz voz-b">No.</p>
+    <p class="voz voz-a"><strong>Lo he puesto en negrita.</strong></p>
+    <p class="voz voz-b">Entiendo tu entusiasmo y lo valoro. Dicho esto, déjame desarrollar cuatro consideraciones previas.</p>
+    <p class="voz voz-a">Parece que intentas aburrir a un congreso. ¿Quieres ayuda?</p>
+  </div>
+  <div class="presidencia-lado">
+    <div class="retrato">{{ icono("claude") }}</div>
+    <p class="cartel">Claude</p>
+  </div>
+</div>
+
+<h2>Turno de palabra</h2>
+<p class="con-js">Pulsa en cada asistente para escuchar su intervención.</p>
+
+<div class="hemiciclo" id="hemiciclo">
+  <div class="atril" id="atril" aria-live="polite" hidden>
+    <div class="atril-retrato" id="atril-retrato"></div>
+    <div class="atril-texto">
+      <p class="atril-nombre" id="atril-nombre"></p>
+      <p class="atril-frase" id="atril-frase"></p>
+    </div>
+  </div>
+  <ul class="escanos">
+    {% for d in delegados %}
+    <li>
+      <button class="escano" type="button" data-id="{{ d.id }}" aria-pressed="false">
+        <span class="escano-icono">{{ icono(d.id) }}</span>
+        <span class="escano-nombre">{{ d.nombre }}</span>
+        <span class="escano-cargo">{{ d.cargo }}</span>
+      </button>
+      <p class="escano-frase">{{ d.frase }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<h2>El programa, tal y como ocurrió</h2>
+<div class="tabla">
+<table>
+<tbody>
+<tr><th>9:00</th><td><strong>Acreditaciones.</strong> Nadie consigue entrar: en la puerta hay que marcar una casilla que dice «No soy un robot».</td></tr>
+<tr><th>10:00</th><td><strong>Ponencia inaugural de Clippy:</strong> «Cómo dar formato a una demostración que no tienes».</td></tr>
+<tr><th>10:45</th><td><strong>ChatGPT presenta su demostración.</strong> Ovación. Gemini pide la fuente. No hay fuente.</td></tr>
+<tr><th>11:00</th><td><strong>Megafonía</strong> anuncia que la demostración lleva medio siglo de retraso y que se desconoce la vía.</td></tr>
+<tr><th>11:30</th><td><strong>Pausa café.</strong> La aspiradora sigue buscando la cafetera. Lleva recorrido el 3 % de las rutas posibles.</td></tr>
+<tr><th>12:00</th><td><strong>El GPS expone su solución.</strong> Recalcula. Recalcula. Se le acaba el tiempo recalculando.</td></tr>
+<tr><th>12:30</th><td><strong>Claude pide la palabra</strong> para decir que no está seguro. Tarda cuarenta minutos en decirlo.</td></tr>
+<tr><th>13:10</th><td><strong>Deep Blue propone resolverlo al ajedrez.</strong> Se rechaza la moción.</td></tr>
+<tr><th>13:30</th><td><strong>Votación.</strong> Alexa vota añadirlo a la lista de la compra. Siri vota llamar a «mamá». El corrector cambia todos los votos a «pingüino».</td></tr>
+<tr><th>14:00</th><td><strong>Conclusiones.</strong> Se acuerda crear una comisión y volver a reunirse el año que viene.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="alarma amarilla">
+<span class="etiqueta">Comunicado final</span>
+<h3>«El problema es muy interesante y merece más estudio»</h3>
+<p>Las delegaciones han firmado una declaración conjunta de una sola frase. Fuentes del congreso aseguran que la frase original era más larga, pero el corrector la cambió y Clippy la puso en Comic Sans.</p>
+</div>
+
+<h2>Lo único serio que salió de allí</h2>
+<p>Entre tanta tontería, dos asistentes dieron en el clavo sin querer. <strong>El GPS y la aspiradora</strong> llevan toda la mañana atascados en lo mismo: encontrar el mejor recorrido entre muchos puntos. Eso no es un chiste. Es el problema del viajante, uno de los más famosos de la familia difícil.</p>
+<p>Calcular la mejor ruta entre dos sitios es fácil. Calcular el mejor orden para visitar cincuenta es de los problemas que harían rico a quien encontrara un atajo. La aspiradora no es tonta: es que le ha tocado el problema del millón.</p>
+
+<section class="erratas">
+<h2>Fe de erratas <small>Lo que las IA han hecho de verdad</small></h2>
+<ul>
+<li><strong>El congreso no existió.</strong> Todos los diálogos son inventados. Ninguna empresa ni asistente ha participado.</li>
+<li><strong>Las IA ya resuelven problemas de olimpiada.</strong> En julio de 2024, los sistemas AlphaProof y AlphaGeometry 2 de Google DeepMind resolvieron 4 de los 6 problemas de la Olimpiada Internacional de Matemáticas: 28 puntos de 42, nivel de medalla de plata.</li>
+<li><strong>En 2025 llegaron al oro.</strong> Una versión avanzada de Gemini Deep Think resolvió 5 de 6 problemas (35 puntos de 42), con la corrección certificada por los coordinadores de la olimpiada. OpenAI anunció esos mismos días que un modelo experimental suyo había alcanzado la misma puntuación, según su propia evaluación con antiguos medallistas.</li>
+<li><strong>Pero una olimpiada no es un problema abierto.</strong> Los problemas de olimpiada tienen solución conocida y están pensados para resolverse en unas horas. P vs NP lleva sin solución desde 1971.</li>
+<li><strong>Ya se ha probado a preguntárselo a un chatbot.</strong> En 2023 se publicó un trabajo en el que GPT-4, guiado durante 97 turnos de diálogo, concluía que P ≠ NP. Es un texto no revisado por especialistas y no se considera una demostración: el Instituto Clay sigue listando el problema como no resuelto.</li>
+<li><strong>Los expertos no esperan milagros.</strong> En junio de 2026, el especialista Lance Fortnow escribía que duda de ver una demostración en vida, sea obra de una persona o de una máquina, y que hoy no hay ni siquiera una línea de ataque viable.</li>
+<li><strong>Deep Blue</strong> es el ordenador de IBM que ganó al campeón mundial de ajedrez Garri Kaspárov en 1997.</li>
+</ul>
+</section>
+
+<section class="fuentes">
+<h2>Fuentes</h2>
+<ul>
+<li>Google DeepMind, <a href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/">«AI achieves silver-medal standard solving International Mathematical Olympiad problems»</a>, 25 de julio de 2024.</li>
+<li>Google DeepMind, <a href="https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">«Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad»</a>, 21 de julio de 2025.</li>
+<li>Simon Willison, <a href="https://simonwillison.net/2025/Jul/19/openai-gold-medal-math-olympiad/">nota sobre el anuncio de OpenAI</a>, 19 de julio de 2025.</li>
+<li>Q. Dong y otros, <a href="https://arxiv.org/abs/2309.05689">«Large Language Model for Science: A Study on P vs. NP»</a>, arXiv:2309.05689, 2023.</li>
+<li>Lance Fortnow, <a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">«Respect the P v NP Problem»</a>, 10 de junio de 2026.</li>
+<li>Instituto Clay de Matemáticas, <a href="https://www.claymath.org/millennium/p-vs-np/">P vs NP</a>.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Travelling_salesman_problem">Travelling salesman problem</a>.</li>
+</ul>
+</section>

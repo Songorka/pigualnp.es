@@ -1,0 +1,58 @@
+---
+layout: articulo.njk
+permalink: /preguntas/
+titulo: "Preguntas frecuentes sobre P vs NP, con respuestas cortas"
+miga: "Preguntas frecuentes"
+descripcion: "Respuestas cortas y claras a las dudas más habituales sobre P vs NP: qué significa, si está resuelto, qué tiene que ver con la IA y la criptografía y cómo se gana el millón."
+sello: "Consultorio"
+tono: blanco
+titular: "Todo lo que querías preguntar y te daba vergüenza"
+entradilla: "Respuestas cortas. Si quieres las largas, están en el resto del periódico."
+revisado: 2026-11-28
+siguiente:
+  url: /datos-rapidos/
+  texto: "Lo mismo, pero sin chistes"
+faq:
+  - p: "¿Qué es P vs NP en una frase?"
+    r: "<p>Es la pregunta de si todo problema cuya solución se puede comprobar rápido se puede también resolver rápido. Nadie lo sabe.</p>"
+  - p: "¿Qué significan las letras P y NP?"
+    r: "<p>P viene de «tiempo polinómico»: problemas que un ordenador resuelve en un tiempo razonable. NP viene de «tiempo polinómico no determinista»: problemas cuya solución se comprueba en un tiempo razonable. NP no significa «no polinómico», aunque lo parezca y aunque a todos nos haya pasado.</p>"
+  - p: "¿Está resuelto?"
+    r: "<p>No. El Instituto Clay de Matemáticas lo sigue listando como no resuelto. Si lees en algún sitio que alguien lo ha conseguido, lo más probable es que en unos días se encuentre el fallo. Ha pasado más de cien veces.</p>"
+  - p: "¿Qué creen los expertos?"
+    r: "<p>Que P es distinto de NP. En la encuesta de William Gasarch de 2019, el 88 % de quienes respondieron opinaba eso. Pero opinar no es demostrar, y de momento nadie ha demostrado nada.</p>"
+  - p: "¿De verdad dan un millón de dólares?"
+    r: "<p>Sí. Es uno de los siete Problemas del Milenio que el Instituto Clay anunció en el año 2000, con un millón de dólares por cada uno. Vale resolverlo en cualquiera de los dos sentidos. Eso sí: hay que publicarlo, esperar al menos dos años y que la comunidad matemática lo dé por bueno.</p>"
+  - p: "¿Puedo intentarlo yo?"
+    r: "<p>Puedes. No hace falta título ni permiso. Pero conviene saber que lo han intentado algunas de las mejores cabezas del último medio siglo y que existen demostraciones rigurosas de que las ideas más evidentes no funcionan. Antes de escribir a nadie, lee por qué <a href=\"/intentos/\">fallaron los intentos anteriores</a>.</p>"
+  - p: "¿Qué tiene que ver con la inteligencia artificial?"
+    r: "<p>Dos cosas. Una: muchos problemas que la IA resuelve de forma aproximada (planificar, optimizar, buscar) son de la familia difícil. Si P = NP, tendrían solución exacta y rápida. Dos: hay quien espera que una IA lo demuestre. Las IA ya resuelven problemas de olimpiada matemática, pero este sigue abierto. Lo contamos en la <a href=\"/ia/\">cumbre de las IA</a>.</p>"
+  - p: "¿Un ordenador cuántico lo resolvería?"
+    r: "<p>No, son asuntos distintos. P vs NP habla de ordenadores normales. Un ordenador cuántico podría romper parte de la criptografía actual con el algoritmo de Shor, pero eso no dice nada sobre si P = NP. Tampoco se cree que los ordenadores cuánticos puedan resolver rápido los problemas NP-completos.</p>"
+  - p: "¿Mi contraseña corre peligro?"
+    r: "<p>Por P vs NP, no. Nadie ha encontrado un método rápido para los problemas difíciles y casi nadie espera que exista. Tu contraseña corre mucho más peligro si es «123456» o el nombre de tu perro.</p>"
+  - p: "¿Qué es un problema NP-completo?"
+    r: "<p>Uno de los más difíciles dentro de NP. Tienen una propiedad especial: si alguien encuentra un método rápido para uno, ese método sirve para todos los demás. El sudoku generalizado, el problema del viajante y la planificación de horarios son NP-completos.</p>"
+  - p: "Si es tan difícil, ¿cómo es que mi GPS funciona?"
+    r: "<p>Porque ir del punto A al punto B por el camino más corto es un problema fácil, de los de P. Lo difícil es otra cosa: visitar muchos puntos en el mejor orden posible. Y aun así, las empresas de reparto usan métodos que dan rutas muy buenas, aunque no garanticen la perfecta.</p>"
+  - p: "¿Por qué debería importarme?"
+    r: "<p>Porque de esa pregunta dependen la seguridad de tus compras por internet y los límites de lo que un ordenador puede hacer. Y porque es probablemente el único gran problema matemático abierto que puedes explicar en una cena sin que nadie se levante de la mesa.</p>"
+---
+<p>Las preguntas que más se repiten, contestadas sin rodeos. Aquí los chistes van en dosis pequeñas, porque esta es la página que la gente copia para los trabajos de clase.</p>
+
+{% for item in faq %}
+<details{% if loop.first %} open{% endif %}>
+  <summary>{{ item.p }}</summary>
+  <div>{{ item.r | safe }}</div>
+</details>
+{% endfor %}
+
+<section class="fuentes">
+<h2>Fuentes</h2>
+<ul>
+<li>Instituto Clay de Matemáticas, <a href="https://www.claymath.org/millennium/p-vs-np/">P vs NP</a> y <a href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">reglamento de los premios</a>.</li>
+<li>William Gasarch, <a href="https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pollpaper3.pdf">«The Third P=?NP Poll»</a>, SIGACT News, 2019.</li>
+<li>Lance Fortnow, <a href="https://lance.fortnow.com/papers/files/pnp-cacm.pdf">«The Status of the P versus NP Problem»</a>, Communications of the ACM, 2009.</li>
+<li>Las fuentes de cada tema están al pie de su página.</li>
+</ul>
+</section>

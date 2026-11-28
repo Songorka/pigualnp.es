@@ -1,0 +1,113 @@
+---
+layout: base.njk
+titulo: "P igual NP: el problema del millón de dólares, explicado con humor"
+descripcion: "¿P = NP? El problema matemático que vale un millón de dólares, explicado sin fórmulas y con mucho sarcasmo: qué es, por qué importa y qué pasaría si alguien lo resolviera."
+estilos: ["portada"]
+guiones: ["reto"]
+claseCuerpo: "es-portada"
+---
+<section class="apertura">
+  <div class="apertura-texto">
+    <p class="sello"><span>Exclusiva mundial</span></p>
+    <h1>Nadie sabe si P&nbsp;=&nbsp;NP</h1>
+    <p class="entradilla">Medio siglo de matemáticos sin aclararse. Un millón de dólares esperando en un cajón. Y tú sin enterarte.</p>
+    <p class="apertura-botones"><a class="boton" href="/que-es/">Entérate en 5 minutos</a> <a class="boton boton-claro" href="#reto">Juégate el domingo</a></p>
+  </div>
+  <div class="apertura-signo" aria-hidden="true">
+    <span class="signo-p">P</span><span class="signo-igual"><i></i><i></i><b></b></span><span class="signo-np">NP</span>
+  </div>
+</section>
+
+<section class="parrilla" aria-label="Titulares de hoy">
+  <a class="pieza pieza-grande tono-blanco" href="/que-es/">
+    <span class="pieza-sello">Escándalo</span>
+    <h2>Comprobar un sudoku es fácil. Hacerlo, no. Y nadie sabe por qué</h2>
+    <p>Qué es P, qué es NP y por qué esa diferencia tan tonta trae de cabeza a medio planeta.</p>
+  </a>
+  <a class="pieza tono-azul" href="/si-p-igual-np/">
+    <span class="pieza-sello">Alarma</span>
+    <h2>Si P = NP, tu banco tiembla</h2>
+    <p>Contraseñas, repartidores y matemáticos en paro: el apocalipsis, versión matemática.</p>
+  </a>
+  <a class="pieza tono-negro" href="/historia-y-premio/">
+    <span class="pieza-sello">Dinero</span>
+    <h2>Un millón de dólares que nadie cobra desde el año 2000</h2>
+    <p>El premio más fácil de entender y más difícil de ganar.</p>
+  </a>
+  <a class="pieza tono-amarillo" href="/intentos/">
+    <span class="pieza-sello">Sucesos</span>
+    <h2>«Ya lo tengo»: demostraciones que duraron menos que la euforia</h2>
+    <p>Crónica de gente muy lista equivocándose en público.</p>
+  </a>
+  <a class="pieza tono-blanco" href="/si-p-distinto-np/">
+    <span class="pieza-sello">Decepción</span>
+    <h2>Y si P {% neq %} NP, todo sigue igual, pero con certificado</h2>
+    <p>La opción aburrida, que es justo la que casi todos esperan.</p>
+  </a>
+</section>
+
+<section class="reto" id="reto" aria-labelledby="reto-titulo">
+  <div class="reto-cabeza">
+    <p class="sello"><span>Investigación</span></p>
+    <h2 id="reto-titulo">Faltan 919 € en la caja. Encuentra las facturas</h2>
+    <p class="reto-intro">Alguien ha pasado gastos que suman <strong>exactamente 919 €</strong>. Hay doce facturas sobre la mesa. Marca las que crees que son. No hay truco: solo hay que encontrarlas.</p>
+  </div>
+
+  <div class="reto-tablero" data-objetivo="919" data-solucion="86,243,174,208,141,67">
+    <div class="reto-marcador" aria-live="polite">
+      <div><span class="marcador-rotulo">Llevas</span><b id="reto-suma">0 €</b></div>
+      <div><span class="marcador-rotulo">Hacen falta</span><b>919 €</b></div>
+      <div><span class="marcador-rotulo">Tiempo</span><b id="reto-tiempo">0:00</b></div>
+    </div>
+    <div class="facturas" id="facturas" role="group" aria-label="Facturas">
+      {% for n in [127, 86, 243, 59, 312, 174, 95, 208, 141, 67, 189, 233] %}<button class="factura" type="button" aria-pressed="false" data-valor="{{ n }}"><small>Factura n.º {{ loop.index }}</small>{{ n }} €</button>{% endfor %}
+    </div>
+    <p class="reto-estado" id="reto-estado" aria-live="polite">Pulsa una factura para empezar. El cronómetro no perdona.</p>
+    <p class="reto-acciones"><button class="boton boton-azul" id="reto-rendirse" type="button">Me rindo, que hable el chivato</button> <button class="boton boton-claro" id="reto-limpiar" type="button">Empezar de cero</button></p>
+
+    <div class="chivato" id="chivato" hidden>
+      <p class="chivato-rotulo">Un chivato de contabilidad asegura que son estas seis:</p>
+      <p class="chivato-suma" id="chivato-suma"><span>86</span><span>243</span><span>174</span><span>208</span><span>141</span><span>67</span></p>
+      <p><button class="boton" id="chivato-comprobar" type="button">Comprobar si dice la verdad</button></p>
+      <p class="chivato-veredicto" id="chivato-veredicto" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="reto-moraleja">
+    <h3>Lo que acabas de sufrir es el problema entero</h3>
+    <p><strong>Encontrar</strong> las facturas cuesta: con doce hay 4.096 combinaciones posibles y, si tienes mala suerte, te toca probar muchas. <strong>Comprobar</strong> una respuesta que te dan hecha es sumar seis números.</p>
+    <p>Con 60 facturas habría más combinaciones que segundos han pasado desde el Big Bang. Comprobar seguiría siendo una suma.</p>
+    <p>La pregunta del millón es esta: <mark>¿todo lo que se comprueba rápido se puede también encontrar rápido?</mark> Si la respuesta es sí, P = NP. Si es no, P {% neq %} NP. Nadie lo ha demostrado en ninguno de los dos sentidos.</p>
+    <p><a class="boton" href="/que-es/">Vale, explícamelo bien</a></p>
+  </div>
+</section>
+
+<section class="avance-cumbre tono-azul">
+  <div class="avance-texto">
+    <p class="sello"><span>Cumbre de emergencia</span></p>
+    <h2>Las inteligencias artificiales se reúnen para resolverlo de una vez</h2>
+    <p class="entradilla">No se ponen de acuerdo ni en la hora del café. El clip de oficina preside. La aspiradora sigue buscando la cafetera.</p>
+    <p><a class="boton" href="/ia/">Leer la crónica del congreso</a></p>
+  </div>
+  <div class="avance-dialogo" aria-hidden="true">
+    <p class="bocadillo b-izq">Parece que intentas demostrar que P = NP. ¿Quieres ayuda?</p>
+    <p class="bocadillo b-der">Gracias, pero es más complicado. Hay argumentos a favor y en contra, y conviene matizar…</p>
+    <p class="bocadillo b-izq">¿Lo pongo en negrita?</p>
+    <p class="bocadillo b-der">No.</p>
+    <p class="bocadillo b-izq"><strong>Lo he puesto en negrita.</strong></p>
+  </div>
+</section>
+
+<section class="erratas-portada">
+  <div class="ancho">
+    <h2>Fe de erratas <small>Lo que es verdad de todo lo anterior</small></h2>
+    <ul>
+      <li><strong>P vs NP es un problema abierto real.</strong> Es uno de los siete Problemas del Milenio del Instituto Clay de Matemáticas, y resolverlo tiene un premio de un millón de dólares.</li>
+      <li><strong>Lleva sin resolver desde 1971</strong>, cuando Stephen Cook lo planteó con precisión.</li>
+      <li><strong>La mayoría de los expertos cree que P {% neq %} NP</strong>, es decir, que hay problemas fáciles de comprobar y difíciles de resolver. Pero creerlo no es demostrarlo.</li>
+      <li><strong>El juego de las facturas</strong> es una versión de un problema clásico llamado «suma de subconjuntos», que pertenece a la familia de los más difíciles de NP.</li>
+      <li><strong>Tu contraseña está a salvo.</strong> Nadie ha encontrado un atajo, y casi nadie espera que exista.</li>
+    </ul>
+    <p>Todo esto, con fechas, nombres y fuentes, en <a href="/datos-rapidos/">Datos rápidos, sin chistes</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+{
+  "name": "pigualnp.es",
+  "version": "0.1.0",
+  "description": "Web divulgativa y con humor sobre el problema P vs NP.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@fontsource-variable/libre-franklin": "^5.0.0",
+    "@fontsource/anton": "^5.0.0"
+  }
+}

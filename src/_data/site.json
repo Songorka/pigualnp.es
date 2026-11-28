@@ -1,0 +1,32 @@
+{
+  "nombre": "P igual NP",
+  "dominio": "pigualnp.es",
+  "url": "https://pigualnp.es",
+  "lema": "Diario de un problema sin resolver",
+  "descripcion": "El problema P vs NP explicado con humor y sin fórmulas: qué es, por qué vale un millón de dólares y qué pasaría si alguien lo resolviera.",
+  "titular": "Duaba Directorship, S.L.",
+  "nif": "B87500443",
+  "domicilio": "C/ Oficina de Fuensaldaña, 4, 28232 Las Rozas de Madrid",
+  "correoCodificado": "ZHVhYmFkaXJlY3RvcnNoaXBAZ21haWwuY29t",
+  "enVenta": true,
+  "gaId": "",
+  "googleSiteVerification": "",
+  "secciones": [
+    { "url": "/que-es/", "texto": "Qué es" },
+    { "url": "/si-p-igual-np/", "texto": "Si P = NP" },
+    { "url": "/si-p-distinto-np/", "texto": "Si P ≠ NP" },
+    { "url": "/historia-y-premio/", "texto": "El millón" },
+    { "url": "/intentos/", "texto": "Intentos" },
+    { "url": "/ia/", "texto": "Cumbre de las IA" },
+    { "url": "/preguntas/", "texto": "Preguntas" },
+    { "url": "/datos-rapidos/", "texto": "Sin chistes" }
+  ],
+  "ultimaHora": [
+    "Tu contraseña sigue a salvo, de momento",
+    "Un sudoku arruina otro domingo",
+    "El millón de dólares continúa sin dueño",
+    "Un repartidor da la vuelta a la manzana por cuarta vez",
+    "Los matemáticos piden calma y más café",
+    "El clip de oficina ofrece su ayuda y nadie se la ha pedido"
+  ]
+}

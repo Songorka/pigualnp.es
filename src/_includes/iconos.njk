@@ -1,0 +1,98 @@
+{% macro icono(id) %}
+<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+{% if id == "clip" %}
+  <rect x="20" y="8" width="80" height="104" fill="#FFF3A6"/>
+  <path d="M30 34h60M30 50h60M30 66h60M30 82h60M30 98h60" stroke="#D9C24A" stroke-width="2"/>
+  <path d="M46 96V42a16 16 0 0 1 32 0v46a10 10 0 0 1-20 0V54" fill="none" stroke="#8D95A3" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="50" cy="40" rx="8" ry="10" fill="#fff" stroke="#0B0B0B" stroke-width="2.5"/>
+  <ellipse cx="74" cy="40" rx="8" ry="10" fill="#fff" stroke="#0B0B0B" stroke-width="2.5"/>
+  <circle class="pupila" cx="52" cy="42" r="3.6" fill="#0B0B0B"/>
+  <circle class="pupila" cx="76" cy="42" r="3.6" fill="#0B0B0B"/>
+  <path d="M40 24l16 4M84 22l-16 5" stroke="#0B0B0B" stroke-width="4.5" stroke-linecap="round"/>
+{% elif id == "claude" %}
+  <rect width="120" height="120" fill="#F0EEE6"/>
+  <g stroke="#D97757" stroke-width="9" stroke-linecap="round">
+    <path d="M60 50V16"/><path d="M60 50V22" transform="rotate(32 60 60)"/><path d="M60 50V14" transform="rotate(62 60 60)"/>
+    <path d="M60 50V20" transform="rotate(92 60 60)"/><path d="M60 50V16" transform="rotate(124 60 60)"/><path d="M60 50V22" transform="rotate(152 60 60)"/>
+    <path d="M60 50V15" transform="rotate(182 60 60)"/><path d="M60 50V21" transform="rotate(214 60 60)"/><path d="M60 50V16" transform="rotate(242 60 60)"/>
+    <path d="M60 50V20" transform="rotate(272 60 60)"/><path d="M60 50V15" transform="rotate(302 60 60)"/><path d="M60 50V22" transform="rotate(330 60 60)"/>
+  </g>
+{% elif id == "chatgpt" %}
+  <rect width="120" height="120" fill="#0B0B0B"/>
+  <g fill="none" stroke="#fff" stroke-width="6">
+    <rect x="45" y="20" width="30" height="50" rx="15"/>
+    <rect x="45" y="20" width="30" height="50" rx="15" transform="rotate(60 60 60)"/>
+    <rect x="45" y="20" width="30" height="50" rx="15" transform="rotate(120 60 60)"/>
+    <rect x="45" y="20" width="30" height="50" rx="15" transform="rotate(180 60 60)"/>
+    <rect x="45" y="20" width="30" height="50" rx="15" transform="rotate(240 60 60)"/>
+    <rect x="45" y="20" width="30" height="50" rx="15" transform="rotate(300 60 60)"/>
+  </g>
+{% elif id == "gemini" %}
+  <rect width="120" height="120" fill="#fff"/>
+  <path d="M60 8c0 30 22 52 52 52-30 0-52 22-52 52 0-30-22-52-52-52 30 0 52-22 52-52z" fill="#3B6CF6"/>
+  <path d="M60 8c0 30 22 52 52 52-22 0-40 12-48 30z" fill="#8F6BF2"/>
+{% elif id == "siri" %}
+  <circle cx="60" cy="60" r="52" fill="#101018"/>
+  <ellipse cx="60" cy="60" rx="40" ry="14" fill="#FF3B7F" transform="rotate(-28 60 60)" opacity=".92"/>
+  <ellipse cx="60" cy="60" rx="40" ry="13" fill="#27D4FF" transform="rotate(24 60 60)" opacity=".88"/>
+  <ellipse cx="60" cy="60" rx="34" ry="9" fill="#9B5CFF" opacity=".9"/>
+  <ellipse cx="60" cy="60" rx="20" ry="5" fill="#fff"/>
+{% elif id == "alexa" %}
+  <rect x="30" y="26" width="60" height="80" fill="#2A2B30"/>
+  <ellipse cx="60" cy="106" rx="30" ry="9" fill="#2A2B30"/>
+  <g fill="#3B3D45"><circle cx="42" cy="56" r="2.5"/><circle cx="54" cy="56" r="2.5"/><circle cx="66" cy="56" r="2.5"/><circle cx="78" cy="56" r="2.5"/><circle cx="42" cy="70" r="2.5"/><circle cx="54" cy="70" r="2.5"/><circle cx="66" cy="70" r="2.5"/><circle cx="78" cy="70" r="2.5"/><circle cx="42" cy="84" r="2.5"/><circle cx="54" cy="84" r="2.5"/><circle cx="66" cy="84" r="2.5"/><circle cx="78" cy="84" r="2.5"/></g>
+  <ellipse cx="60" cy="26" rx="30" ry="10" fill="#17181B"/>
+  <ellipse class="aro" cx="60" cy="26" rx="27" ry="8" fill="none" stroke="#2FC7F5" stroke-width="5"/>
+{% elif id == "tren" %}
+  <rect width="120" height="120" fill="#EDE7F0"/>
+  <rect x="8" y="10" width="54" height="30" fill="#0B0B0B"/>
+  <path d="M14 20h28M14 30h18" stroke="#FFE600" stroke-width="4"/>
+  <rect x="46" y="26" width="12" height="8" fill="#FF5A4D"/>
+  <path d="M22 120c0-26 16-40 38-40s38 14 38 40z" fill="#7A1F6B"/>
+  <path d="M52 82l8 14 8-14z" fill="#fff"/>
+  <path d="M36 62c-4-30 12-44 26-44s28 12 24 44c-2-12-8-22-12-26-10 6-26 8-34 8-2 4-4 10-4 18z" fill="#3A2418"/>
+  <ellipse cx="61" cy="60" rx="19" ry="23" fill="#F2C7A5"/>
+  <path d="M40 50c8 0 24-2 34-10 4 4 8 10 8 18 4-22-8-36-20-36S38 34 40 50z" fill="#3A2418"/>
+  <circle cx="54" cy="60" r="2.6" fill="#0B0B0B"/><circle cx="69" cy="60" r="2.6" fill="#0B0B0B"/>
+  <path d="M54 71q7 6 15 0" fill="none" stroke="#B5533C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M41 58c-2-22 10-32 20-32s23 9 21 32" fill="none" stroke="#0B0B0B" stroke-width="4"/>
+  <rect x="36" y="54" width="8" height="14" rx="3" fill="#0B0B0B"/>
+  <path d="M40 68q2 12 16 12" fill="none" stroke="#0B0B0B" stroke-width="3"/>
+  <rect x="54" y="77" width="8" height="5" rx="2" fill="#0B0B0B"/>
+{% elif id == "gps" %}
+  <rect x="10" y="22" width="100" height="76" rx="8" fill="#1B1C1F"/>
+  <rect x="18" y="30" width="84" height="60" fill="#D7E8C9"/>
+  <path d="M18 70h30v-22h28v30h26" fill="none" stroke="#fff" stroke-width="9"/>
+  <path class="ruta" d="M26 70h22v-22h28v30" fill="none" stroke="#1F3BFF" stroke-width="4" stroke-dasharray="6 5"/>
+  <path d="M86 36c-8 0-13 6-13 12 0 9 13 20 13 20s13-11 13-20c0-6-5-12-13-12z" fill="#E5352B"/>
+  <circle cx="86" cy="48" r="4.5" fill="#fff"/>
+  <circle cx="26" cy="70" r="5" fill="#1F3BFF"/>
+{% elif id == "aspiradora" %}
+  <rect width="120" height="120" fill="#E9DFC9"/>
+  <path d="M0 96h120M0 72h120M0 48h120M0 24h120" stroke="#D5C8AC" stroke-width="2"/>
+  <g class="disco">
+    <circle cx="60" cy="60" r="44" fill="#26272B"/>
+    <path d="M22 44a44 44 0 0 1 76 0" fill="none" stroke="#55585F" stroke-width="7"/>
+    <circle cx="60" cy="60" r="27" fill="#34363C"/>
+    <circle cx="60" cy="60" r="10" fill="#26272B" stroke="#6BE36B" stroke-width="3.5"/>
+    <rect x="52" y="24" width="16" height="6" rx="3" fill="#0B0B0B"/>
+  </g>
+{% elif id == "corrector" %}
+  <rect x="30" y="6" width="60" height="108" rx="9" fill="#1B1C1F"/>
+  <rect x="35" y="14" width="50" height="92" fill="#F4F4F6"/>
+  <rect x="40" y="22" width="34" height="14" rx="4" fill="#DADCE2"/>
+  <rect x="46" y="42" width="34" height="14" rx="4" fill="#2F7BF6"/>
+  <path d="M51 49h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M45 29h16" stroke="#E5352B" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 3"/>
+  <g fill="#C9CCD4"><rect x="38" y="72" width="8" height="8"/><rect x="48" y="72" width="8" height="8"/><rect x="58" y="72" width="8" height="8"/><rect x="68" y="72" width="8" height="8"/><rect x="38" y="83" width="8" height="8"/><rect x="48" y="83" width="8" height="8"/><rect x="58" y="83" width="8" height="8"/><rect x="68" y="83" width="8" height="8"/><rect x="44" y="94" width="30" height="7"/></g>
+{% elif id == "deepblue" %}
+  <rect x="26" y="6" width="68" height="108" fill="#0E0F12"/>
+  <path d="M34 20h52M34 30h52M34 40h52" stroke="#1F4FD8" stroke-width="4"/>
+  <circle cx="40" cy="100" r="3" fill="#36D66B"/><circle cx="50" cy="100" r="3" fill="#1F4FD8"/>
+  <g fill="#fff">
+    <rect x="57" y="50" width="6" height="16"/><rect x="52" y="55" width="16" height="6"/>
+    <path d="M46 70h28l-5 18H51z"/><rect x="44" y="88" width="32" height="6"/>
+  </g>
+{% endif %}
+</svg>
+{% endmacro %}

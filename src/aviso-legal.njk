@@ -1,0 +1,38 @@
+---
+layout: articulo.njk
+permalink: /aviso-legal/
+titulo: "Aviso legal y cookies"
+descripcion: "Titular, condiciones de uso y política de cookies de pigualnp.es."
+sello: "Letra pequeña"
+tono: blanco
+titular: "Aviso legal y cookies"
+entradilla: "La única página de este periódico en la que no se exagera nada."
+revisado: 2026-11-28
+---
+<h2 id="titular">Titular de la web</h2>
+<p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico, estos son los datos del titular de pigualnp.es:</p>
+<p>Titular: {{ site.titular }}<br>NIF: {{ site.nif }}<br>Domicilio: {{ site.domicilio }}<br>Correo electrónico: <a class="correo" href="/aviso-legal/#titular" data-c="{{ site.correoCodificado }}" data-mostrar>pulsa para ver el correo</a></p>
+
+<h2>Qué es esta web</h2>
+<p>pigualnp.es es una web divulgativa sobre el problema matemático P vs NP. No vende productos ni servicios y no está vinculada al Instituto Clay de Matemáticas ni a ninguna universidad o empresa.</p>
+{% if site.enVenta %}<p>El dominio pigualnp.es está en venta. Si te interesa, escribe a {% correo "este correo" %}.</p>{% endif %}
+
+<h2>Humor, parodia y contenido</h2>
+<p>Esta web usa el humor, el sarcasmo y la exageración con fines divulgativos. Los titulares, la cinta de «última hora», los anuncios por palabras y la crónica de la «cumbre de las IA» son ficción y parodia: los diálogos atribuidos a asistentes, programas o inteligencias artificiales son inventados y ninguna de las empresas que los desarrollan ha participado en ellos, los ha autorizado ni los respalda.</p>
+<p>La información que se presenta como cierta figura en los apartados «Fe de erratas» y en la página «Datos rápidos», con sus fuentes. Se ha comprobado en la fecha de revisión indicada en cada página y puede quedar desactualizada. Si encuentras un error, escríbenos y lo corregiremos.</p>
+<p>Esta web enlaza a páginas de terceros; no controlamos su contenido ni respondemos de él.</p>
+
+<h2 id="cookies">Cookies y datos</h2>
+{% if site.gaId %}
+<p>Esta web usa Google Analytics, un servicio de Google, para contar visitas y saber qué páginas se leen. Sus cookies (<code>_ga</code> y <code>_ga_*</code>) solo se instalan si pulsas Aceptar en el aviso de cookies, y duran hasta 2 años. Si rechazas, no se activa.</p>
+<p>Tu decisión se guarda en tu navegador. Puedes cambiarla cuando quieras en <a href="#" data-cookies>Configurar cookies</a>. Google puede tratar estos datos fuera del Espacio Económico Europeo; tienes más información en la <a href="https://policies.google.com/technologies/cookies?hl=es">política de cookies de Google</a>.</p>
+{% else %}
+<p>Ahora mismo esta web no usa cookies ni herramientas de medición de visitas.</p>
+{% endif %}
+<p>La web no recoge otros datos personales, salvo los que nos envíes por correo. Puedes ejercer tus derechos sobre esos datos escribiendo a {% correo "este correo" %}.</p>
+
+<h2>Propiedad intelectual</h2>
+<p>Los textos y dibujos de esta web pertenecen a su titular, salvo que se indique otra cosa. Puedes citarlos con un enlace a la página de origen. Las marcas, nombres comerciales y personajes citados o caricaturizados pertenecen a sus respectivos titulares y aparecen únicamente con fines de parodia e información.</p>
+
+<h2>Legislación aplicable</h2>
+<p>Esta web se rige por la legislación española.</p>
